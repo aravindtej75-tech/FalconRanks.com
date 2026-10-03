@@ -1,0 +1,212 @@
+---
+import reviewsData from "../../data/google-reviews.json";
+
+export interface Props {
+ showMax?: number;
+ compact?: boolean;
+}
+
+const { showMax = 6, compact = false } = Astro.props;
+
+const data = reviewsData as typeof reviewsData;
+const isPlaceholder = data._meta.isPlaceholder;
+const reviews = data.reviews.slice(0, showMax);
+
+// Star rendering helper
+function stars(rating: number) {
+ return Array.from({ length: 5 }, (_, i) => i < rating ? "★" : "☆").join("");
+}
+
+// Only emit AggregateRating schema when data is real
+const aggregateSchema =
+ !isPlaceholder && data.overallRating > 0
+ ? {
+ "@context": "https://schema.org",
+ "@type": "LocalBusiness",
+ name: data.businessName,
+ aggregateRating: {
+ "@type": "AggregateRating",
+ ratingValue: data.overallRating,
+ reviewCount: data.reviewCount,
+ bestRating: 5,
+ worstRating: 1,
+ },
+ }
+ : null;
+---
+
+{aggregateSchema && (
+ <script type="application/ld+json" set:html={JSON.stringify(aggregateSchema)} />
+)}
+
+<section class={`${compact ? "py-12" : "py-20 lg:py-28"} bg-soft-cloud dark:bg-[#0E0E10] border-t border-hairline/80 dark:border-charcoal/80 transition-colors`}>
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+ <!-- Placeholder warning bar -->
+ {isPlaceholder && (
+ <div class="mb-8 flex items-start gap-3 p-4 rounded-none bg-soft-cloud dark:bg-charcoal border border-hairline dark:border-charcoal" role="alert">
+ <svg class="w-5 h-5 text-ink dark:text-info shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+ </svg>
+ <div>
+ <p class="text-sm font-medium text-ink dark:text-info">⚠ Placeholder Google Reviews</p>
+ <p class="text-xs text-ash dark:text-info mt-1">
+ These are placeholder entries. Connect real data via <strong>Google Places API</strong> or an embed widget (<strong>Elfsight / Trustindex</strong>) before going live.
+ See <code class="bg-soft-cloud dark:bg-charcoal px-1 rounded">src/data/google-reviews.json</code> for integration instructions.
+ </p>
+ </div>
+ </div>
+ )}
+
+ <!-- Section header -->
+ <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+ <div>
+ <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-soft-cloud border border-hairline text-[#111111] text-xs font-medium uppercase tracking-wider mb-4">
+ <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+ <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+ <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+ <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+ <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+ </svg>
+ <span>Google Reviews · Nagpur</span>
+ </div>
+
+ <!-- Overall rating display -->
+ {!isPlaceholder && data.overallRating > 0 ? (
+ <div class="flex items-baseline gap-3 mb-3">
+ <span class="text-5xl font-medium text-ink dark:text-white">{data.overallRating.toFixed(1)}</span>
+ <div>
+ <div class="text-2xl text-info leading-none">{stars(Math.round(data.overallRating))}</div>
+ <p class="text-xs text-mute dark:text-mute mt-1">Based on {data.reviewCount} Google reviews</p>
+ </div>
+ </div>
+ ) : (
+ <h2 class={`${compact ? "text-2xl" : "text-3xl sm:text-4xl lg:text-5xl"} font-medium text-ink dark:text-white tracking-tight leading-tight`}>
+ What Our Nagpur Clients Say
+ </h2>
+ )}
+
+ <p class="mt-2 text-mute dark:text-mute text-sm max-w-lg">
+ Reviews from real business owners in Nagpur who have worked with Falcon Ranks.
+ </p>
+ </div>
+
+ <!-- Leave a review CTA -->
+ <a
+ href={isPlaceholder ? "#" : data.googleReviewUrl}
+ target={isPlaceholder ? undefined : "_blank"}
+ rel="noopener noreferrer"
+ class={`shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-none border font-medium text-sm transition-all duration-200 ${
+ isPlaceholder
+ ? "border-dashed border-stone dark:border-ash text-mute cursor-not-allowed"
+ : "border-hairline dark:border-ash text-ash dark:text-stone bg-white dark:bg-ink hover:border-[#111111] hover:text-[#111111] dark:hover:border-[#111111] dark:hover:text-[#111111]"
+ }`}
+ aria-disabled={isPlaceholder ? "true" : undefined}
+ title={isPlaceholder ? "Add your Google review URL in src/data/google-reviews.json" : undefined}
+ >
+ <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+ <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+ <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+ <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+ <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+ </svg>
+ Leave us a Google Review
+ </a>
+ </div>
+
+ <!-- Review cards grid -->
+ <div class={`grid grid-cols-1 ${compact ? "md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3"} gap-5`}>
+ {reviews.map((review) => (
+ <div class={`relative flex flex-col p-5 sm:p-6 rounded-none border ${
+ review.isPlaceholder
+ ? "border-dashed border-stone dark:border-ash bg-soft-cloud/50 dark:bg-ink/20"
+ : "border-hairline dark:border-charcoal bg-white dark:bg-ink/60"
+ } transition-all`}>
+
+ {review.isPlaceholder && (
+ <div class="absolute top-3 right-3">
+ <span class="px-2 py-0.5 rounded-full bg-soft-cloud dark:bg-charcoal text-ash dark:text-info text-[10px] font-medium uppercase tracking-wider">
+ Placeholder
+ </span>
+ </div>
+ )}
+
+ <!-- Stars -->
+ <div class="flex items-center gap-1 mb-3">
+ {Array.from({ length: 5 }, (_, i) => (
+ <svg
+ class={`w-4 h-4 ${i < review.rating ? "text-info" : "text-stone dark:text-ash"}`}
+ fill="currentColor"
+ viewBox="0 0 20 20"
+ aria-hidden="true"
+ >
+ <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+ </svg>
+ ))}
+ <span class="ml-1 text-[11px] font-medium text-mute dark:text-mute">
+ {review.rating}.0
+ </span>
+ </div>
+
+ <!-- Review text -->
+ <p class={`flex-1 text-sm leading-relaxed italic mb-4 ${
+ review.isPlaceholder
+ ? "text-mute dark:text-mute"
+ : "text-ash dark:text-stone"
+ }`}>
+ "{review.text}"
+ </p>
+
+ <!-- Author info -->
+ <div class="flex items-center gap-3 pt-4 border-t border-hairline-soft dark:border-charcoal">
+ {review.profilePhotoUrl ? (
+ <img
+ src={review.profilePhotoUrl}
+ alt={review.authorName}
+ class="w-9 h-9 rounded-full object-cover border border-hairline dark:border-ash"
+ loading="lazy"
+ />
+ ) : (
+ <div class={`w-9 h-9 rounded-full flex items-center justify-center font-medium text-sm ${
+ review.isPlaceholder
+ ? "bg-hairline dark:bg-charcoal text-mute dark:text-mute"
+ : "bg-gradient-to-br from-[#111111] to-charcoal text-white"
+ }`}>
+ {review.authorInitial}
+ </div>
+ )}
+ <div class="flex-1 min-w-0">
+ <p class={`text-xs font-medium truncate ${
+ review.isPlaceholder
+ ? "text-mute dark:text-mute"
+ : "text-ink dark:text-white"
+ }`}>
+ {review.authorName}
+ </p>
+ <p class="text-[11px] text-mute dark:text-mute truncate">
+ {review.area}
+ {!review.isPlaceholder && review.service && ` · ${review.service}`}
+ </p>
+ </div>
+ <span class="shrink-0 text-[10px] text-mute dark:text-mute whitespace-nowrap">
+ {review.relativeTimeDescription}
+ </span>
+ </div>
+ </div>
+ ))}
+ </div>
+
+ <!-- Connect real reviews prompt (only in placeholder mode) -->
+ {isPlaceholder && (
+ <div class="mt-8 p-5 rounded-none border border-dashed border-stone dark:border-ash bg-white dark:bg-ink/40 text-center">
+ <p class="text-sm font-medium text-ash dark:text-stone mb-1">Connect real Google reviews before going live</p>
+ <p class="text-xs text-mute dark:text-mute">
+ Option A: <strong>Google Places API</strong> at build time (free tier, ~1,000 req/day) ·
+ Option B: <strong>Elfsight</strong> or <strong>Trustindex</strong> widget embed (from $0/month) ·
+ See <code class="bg-hairline-soft dark:bg-charcoal px-1 rounded">src/data/google-reviews.json</code> for setup instructions.
+ </p>
+ </div>
+ )}
+
+ </div>
+</section>

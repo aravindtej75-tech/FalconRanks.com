@@ -1,11 +1,474 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ServiceCard from "../components/cards/ServiceCard.astro";
+import MapPackExplainer from "../components/sections/MapPackExplainer.astro";
+import TestimonialsPreview from "../components/sections/TestimonialsPreview.astro";
+import LatestBlogPosts from "../components/sections/LatestBlogPosts.astro";
+import AuditFormSection from "../components/sections/AuditFormSection.astro";
+import FAQ from "../components/sections/FAQ.astro";
+import CTABand from "../components/sections/CTABand.astro";
+import { siteConfig } from "../config/site";
+import type { FAQItem } from "../utils/jsonLd";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// Targeted SEO Metadata
+const title = "SEO Company in Nagpur | Serving Clients Across India & Worldwide | Falcon Ranks";
+const description =
+ "Falcon Ranks is an SEO company headquartered in Nagpur, specializing in Google Maps SEO, local search ranking, and high-conversion web development for businesses across India and worldwide.";
+
+// 8 Specific Required FAQs
+const homeFaqs: FAQItem[] = [
+ {
+ question: "What is Local SEO?",
+ answer: "Local SEO is the process of optimizing your online presence so your business shows up when people nearby search for your services. In Nagpur, this means appearing in the top 3 Google Maps results and local search queries for areas like Dharampeth, Sadar, or Manish Nagar.",
+ },
+ {
+ question: "How long does SEO take to produce results?",
+ answer: "Most local businesses in Nagpur begin seeing noticeable improvements in rankings, calls, and map impressions within 60 to 90 days. Competitive industries may take slightly longer, but consistent white-hat work builds compounding rankings that last.",
+ },
+ {
+ question: "How do I rank on Google Maps in Nagpur?",
+ answer: "Ranking in Nagpur's Google 3-Pack requires a fully verified Google Business Profile, accurate NAP (Name, Address, Phone) citations across Indian directories, localized on-page content, authentic local customer reviews, and consistent local geo-signals.",
+ },
+ {
+ question: "What is the cost of SEO in Nagpur?",
+ answer: "SEO costs depend on your market competition and service area. In Nagpur, our localized campaigns typically range from affordable monthly retainers for single-location clinics to comprehensive enterprise SEO packages. [PLACEHOLDER: Custom quote starting at INR 15,000/month].",
+ },
+ {
+ question: "Do you work with businesses outside Nagpur?",
+ answer:
+ "Yes. We are based in Nagpur, but we work with businesses in any city, state, or country. Local SEO and Google Maps work for any location, and we tailor each strategy to your market.",
+ },
+ {
+ question: "What is the difference between SEO and Local SEO?",
+ answer: "Traditional SEO focuses on nationwide or worldwide website rankings for informational keywords. Local SEO focuses on geo-specific commercial intent, driving physical foot traffic and direct phone calls to your Nagpur business through Google Maps and localized city queries.",
+ },
+ {
+ question: "Do you guarantee #1 ranking on Google?",
+ answer: "No honest agency can guarantee a #1 rank because Google owns and updates the search algorithm. What we do guarantee is complete transparency, proven white-hat technical execution, and measurable growth in local visibility and inquiries.",
+ },
+ {
+ question: "What do I need to get started?",
+ answer: "All you need is your current Google Business Profile link, your website address (if you have one), and a 15-minute conversation with our team to discuss your goals in Nagpur. We handle the technical audit, citation cleanup, and execution strategy.",
+ },
+];
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout title={title} description={description} canonical="/">
+ 
+ <!-- =========================================================================
+ 1. HERO SECTION
+ ========================================================================= -->
+ <section class="relative pt-12 pb-20 sm:pt-20 sm:pb-28 overflow-hidden bg-canvas">
+ <!-- Subtle architectural background accents -->
+ <div class="absolute top-0 right-1/4 w-96 h-96 bg-soft-cloud dark:bg-soft-cloud rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="max-w-3xl">
+ 
+ <!-- Exclusivity Pill Badge -->
+ <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-soft-cloud border border-hairline text-[#111111] text-xs sm:text-sm font-medium uppercase tracking-wider mb-6">
+ <span class="w-2.5 h-2.5 rounded-full bg-[#111111] animate-pulse"></span>
+ <span>Nagpur-Based. Serving Clients Across India &amp; Worldwide</span>
+ </div>
+
+ <!-- H1 with Targeted Keyword -->
+ <h1 class="t-display text-ink dark:text-canvas mb-6">
+ SEO &amp; Google Maps Ranking Agency in <span class="text-[#111111]">Nagpur</span>, Serving Clients Across India and Worldwide
+ </h1>
+
+ <!-- Short Subheading in human, short sentences -->
+ <p class="text-lg sm:text-xl text-mute dark:text-mute font-medium leading-relaxed mb-8 max-w-2xl">
+ We help businesses rank at the top of Google Maps and search results. Get discovered by ready-to-buy customers in your market every day.
+ </p>
+
+ <!-- Two Primary CTAs -->
+ <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-8">
+ <a
+ href="/contact"
+ class="btn-pill btn-pill-accent px-8 py-4 text-base active:scale-[0.98] text-center"
+ >
+ <span>Book Strategy Call</span>
+ <svg class="w-5 h-5 ml-2 -mr-1 inline" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+ </svg>
+ </a>
+
+ <a
+ href={siteConfig.whatsappUrl}
+ target="_blank"
+ rel="noopener noreferrer"
+ class="btn-pill btn-pill-secondary px-8 py-4 text-base flex items-center justify-center gap-2.5 active:scale-[0.98] text-center"
+ >
+ <svg class="w-5 h-5 fill-[#25D366]" viewBox="0 0 24 24">
+ <path d="M12.031 2C6.495 2 2 6.495 2 12.031c0 1.905.534 3.687 1.464 5.215L2 22l4.912-1.428a9.98 9.98 0 005.119 1.459h.005c5.535 0 10.03-4.495 10.03-10.031 0-2.678-1.042-5.195-2.936-7.089A9.96 9.96 0 0012.031 2z" />
+ </svg>
+ <span>WhatsApp Us</span>
+ </a>
+ </div>
+
+ <!-- Trust Line (No fake statistics) -->
+ <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-mute dark:text-mute">
+ <svg class="w-4 h-4 text-[#111111]" fill="currentColor" viewBox="0 0 20 20">
+ <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+ </svg>
+ <span>{siteConfig.shortPositioning}</span>
+ </div>
+
+ </div>
+ </div>
+ </section>
+
+ <!-- =========================================================================
+ 2. SERVICES OVERVIEW SECTION (3 Cards linking to service pages)
+ ========================================================================= -->
+ <section class="py-20 sm:py-28 bg-soft-cloud dark:bg-[#0E0E10] border-t border-hairline/80 dark:border-charcoal/80 transition-colors">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ 
+ <!-- Section Title -->
+ <div class="max-w-2xl mb-14">
+ <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-soft-cloud border border-hairline text-[#111111] text-xs font-medium uppercase tracking-wider mb-4">
+ <span>What We Do in Nagpur</span>
+ </div>
+ <h2 class="text-3xl sm:text-4xl lg:text-5xl font-medium text-ink dark:text-white tracking-tight leading-tight">
+ Targeted Growth Services for Nagpur Businesses.
+ </h2>
+ <p class="mt-3 text-base sm:text-lg text-mute dark:text-mute">
+ Built to drive actual phone calls, store visits, and local commercial revenue.
+ </p>
+ </div>
+
+ <!-- 3 Reusable ServiceCards -->
+ <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+ 
+ <!-- Card 1: Google Maps SEO / Local SEO -->
+ <ServiceCard
+ title="Google Maps SEO & Local 3-Pack"
+ description="Capture ready-to-call local customers. We optimize your Google Business Profile to claim the top 3 spots on Google Maps across Nagpur."
+ href="/services/google-maps-seo"
+ iconType="maps"
+ tag="Most Popular"
+ features={[
+ "Google Business Profile optimization",
+ "Nagpur neighborhood citation building",
+ "Review acquisition & response strategy",
+ "Geo-grid local rank tracking",
+ ]}
+ />
+
+ <!-- Card 2: Organic SEO -->
+ <ServiceCard
+ title="Organic SEO Services"
+ description="Rank your website for high-intent search terms. We build fast, content-driven organic authority for Nagpur-based service firms."
+ href="/services/seo"
+ iconType="seo"
+ tag="Core Growth"
+ features={[
+ "Technical SEO & crawl fixes",
+ "Nagpur keyword & intent research",
+ "Local landing page optimization",
+ "Transparent monthly performance reports",
+ ]}
+ />
+
+ <!-- Card 3: Web Development -->
+ <ServiceCard
+ title="High-Performance Web Development"
+ description="A beautiful website that loads in under 1.5 seconds. Designed specifically to convert mobile searchers in Nagpur into paying clients."
+ href="/services/web-development"
+ iconType="web"
+ tag="High Speed"
+ features={[
+ "Mobile-first, lightning-fast architecture",
+ "Core Web Vitals 95+ score optimization",
+ "Direct click-to-call & WhatsApp conversion triggers",
+ "Clean modern design without bloated plugins",
+ ]}
+ />
+
+ </div>
+
+ </div>
+ </section>
+
+ <!-- =========================================================================
+ 3. WHY FALCON RANKS (Genuinely local, founder access, white-hat only)
+ ========================================================================= -->
+ <section class="py-20 sm:py-28 bg-white dark:bg-[#0B0B0C] border-t border-hairline/80 dark:border-charcoal/80 transition-colors">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ 
+ <div class="max-w-2xl mb-14">
+ <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-soft-cloud border border-hairline text-[#111111] text-xs font-medium uppercase tracking-wider mb-4">
+ <span>The Falcon Ranks Difference</span>
+ </div>
+ <h2 class="text-3xl sm:text-4xl lg:text-5xl font-medium text-ink dark:text-white tracking-tight leading-tight">
+ Why Nagpur Businesses Choose Falcon Ranks.
+ </h2>
+ <p class="mt-3 text-base sm:text-lg text-mute dark:text-mute">
+ No generic outsourced playbooks. Pure local execution built on honesty and results.
+ </p>
+ </div>
+
+ <!-- Grid of 6 Distinct Pillars -->
+ <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+ 
+ <!-- Pillar 1: Genuinely Local -->
+ <div class="p-7 rounded-none border border-hairline dark:border-charcoal bg-soft-cloud/50 dark:bg-ink/40">
+ <div class="w-12 h-12 rounded-none bg-soft-cloud text-[#111111] flex items-center justify-center font-medium text-lg mb-5">
+ 01
+ </div>
+ <h3 class="text-xl font-medium text-ink dark:text-white mb-2">Genuinely Local</h3>
+ <p class="text-sm text-mute dark:text-mute leading-relaxed">
+ We are based right here in Nagpur. We know the difference between footfall trends in Sadar and residential dynamics in Manish Nagar.
+ </p>
+ </div>
+
+ <!-- Pillar 2: Nagpur-Only Focus -->
+ <div class="p-7 rounded-none border border-hairline dark:border-charcoal bg-soft-cloud/50 dark:bg-ink/40">
+ <div class="w-12 h-12 rounded-none bg-soft-cloud text-[#111111] flex items-center justify-center font-medium text-lg mb-5">
+ 02
+ </div>
+ <h3 class="text-xl font-medium text-ink dark:text-white mb-2">Local Roots, Nationwide Reach</h3>
+ <p class="text-sm text-mute dark:text-mute leading-relaxed">
+ Local roots in Nagpur, with remote service for clients anywhere.
+ </p>
+ </div>
+
+ <!-- Pillar 3: Direct Access to Founder -->
+ <div class="p-7 rounded-none border border-hairline dark:border-charcoal bg-soft-cloud/50 dark:bg-ink/40">
+ <div class="w-12 h-12 rounded-none bg-soft-cloud text-[#111111] flex items-center justify-center font-medium text-lg mb-5">
+ 03
+ </div>
+ <h3 class="text-xl font-medium text-ink dark:text-white mb-2">Direct Founder Access</h3>
+ <p class="text-sm text-mute dark:text-mute leading-relaxed">
+ You never deal with junior account managers. You speak directly with the strategist handling your local campaigns.
+ </p>
+ </div>
+
+ <!-- Pillar 4: Plain-Language Monthly Reports -->
+ <div class="p-7 rounded-none border border-hairline dark:border-charcoal bg-soft-cloud/50 dark:bg-ink/40">
+ <div class="w-12 h-12 rounded-none bg-soft-cloud text-[#111111] flex items-center justify-center font-medium text-lg mb-5">
+ 04
+ </div>
+ <h3 class="text-xl font-medium text-ink dark:text-white mb-2">Plain-Language Reports</h3>
+ <p class="text-sm text-mute dark:text-mute leading-relaxed">
+ No confusing 40-page vanity metrics. We send simple reports tracking actual phone calls, map actions, and keyword movement.
+ </p>
+ </div>
+
+ <!-- Pillar 5: No Long Lock-in Contracts -->
+ <div class="p-7 rounded-none border border-hairline dark:border-charcoal bg-soft-cloud/50 dark:bg-ink/40">
+ <div class="w-12 h-12 rounded-none bg-soft-cloud text-[#111111] flex items-center justify-center font-medium text-lg mb-5">
+ 05
+ </div>
+ <h3 class="text-xl font-medium text-ink dark:text-white mb-2">No Lock-In Contracts</h3>
+ <p class="text-sm text-mute dark:text-mute leading-relaxed">
+ We earn your business month after month through tangible results. You are never trapped in restrictive multi-year contracts.
+ </p>
+ </div>
+
+ <!-- Pillar 6: White-Hat Only -->
+ <div class="p-7 rounded-none border border-hairline dark:border-charcoal bg-soft-cloud/50 dark:bg-ink/40">
+ <div class="w-12 h-12 rounded-none bg-soft-cloud text-[#111111] flex items-center justify-center font-medium text-lg mb-5">
+ 06
+ </div>
+ <h3 class="text-xl font-medium text-ink dark:text-white mb-2">100% White-Hat Only</h3>
+ <p class="text-sm text-mute dark:text-mute leading-relaxed">
+ We follow Google's official Webmaster Guidelines strictly. No spam tactics or risky shortcuts that could penalize your business profile.
+ </p>
+ </div>
+
+ </div>
+
+ </div>
+ </section>
+
+ <!-- =========================================================================
+ 3.5 WHERE WE WORK (Home base + nationwide + international)
+ ========================================================================= -->
+ <section class="py-20 sm:py-28 bg-white dark:bg-[#0B0B0C] border-t border-hairline/80 dark:border-charcoal/80 transition-colors">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+ <div class="max-w-2xl mb-14">
+ <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-soft-cloud border border-hairline text-[#111111] text-xs font-medium uppercase tracking-wider mb-4">
+ <span>Where We Work</span>
+ </div>
+ <h2 class="text-3xl sm:text-4xl lg:text-5xl font-medium text-ink dark:text-white tracking-tight leading-tight">
+ Based in Nagpur. Working with Businesses Everywhere.
+ </h2>
+ <p class="mt-3 text-base sm:text-lg text-mute dark:text-mute">
+ Local SEO and Google Maps SEO are location-based by nature, which means they work just as well outside Nagpur. We run the same process for a business in Dharampeth as we do for one in Dubai or London.
+ </p>
+ </div>
+
+ <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+ <div class="p-7 rounded-none border border-hairline dark:border-charcoal bg-soft-cloud/50 dark:bg-ink/40">
+ <h3 class="text-xl font-medium text-ink dark:text-white mb-2">Nagpur — Our Home Base</h3>
+ <p class="text-sm text-mute dark:text-mute leading-relaxed">
+ We live and work in Nagpur, Maharashtra. For clients here we can meet in person at your clinic, showroom, or office whenever it helps.
+ </p>
+ </div>
+
+ <div class="p-7 rounded-none border border-hairline dark:border-charcoal bg-soft-cloud/50 dark:bg-ink/40">
+ <h3 class="text-xl font-medium text-ink dark:text-white mb-2">All Cities &amp; States in India</h3>
+ <p class="text-sm text-mute dark:text-mute leading-relaxed">
+ Mumbai, Pune, Hyderabad, Delhi, Bengaluru and everywhere else in India. Each market gets its own keyword research, competitor analysis, and citation strategy.
+ </p>
+ </div>
+
+ <div class="p-7 rounded-none border border-hairline dark:border-charcoal bg-soft-cloud/50 dark:bg-ink/40">
+ <h3 class="text-xl font-medium text-ink dark:text-white mb-2">International Clients, Fully Remote</h3>
+ <p class="text-sm text-mute dark:text-mute leading-relaxed">
+ We work with businesses in any country. Local SEO and Google Maps strategies transfer across borders, so your location is never a limitation.
+ </p>
+ </div>
+
+ </div>
+
+ <!-- How remote service works -->
+ <div class="mt-12 p-7 rounded-none border border-hairline dark:border-charcoal bg-soft-cloud/50 dark:bg-ink/40">
+ <h3 class="text-lg font-medium text-ink dark:text-white mb-2">How We Work With Remote Clients</h3>
+ <p class="text-sm text-mute dark:text-mute leading-relaxed mb-4">
+ Distance changes nothing about the standard of work. Every client runs on the same communication rhythm regardless of where they are:
+ </p>
+ <div class="flex flex-wrap gap-2.5">
+ <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white dark:bg-charcoal border border-hairline dark:border-ash text-xs sm:text-sm font-medium text-ash dark:text-hairline">Strategy calls</span>
+ <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white dark:bg-charcoal border border-hairline dark:border-ash text-xs sm:text-sm font-medium text-ash dark:text-hairline">WhatsApp</span>
+ <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white dark:bg-charcoal border border-hairline dark:border-ash text-xs sm:text-sm font-medium text-ash dark:text-hairline">Screen-share walkthroughs</span>
+ <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white dark:bg-charcoal border border-hairline dark:border-ash text-xs sm:text-sm font-medium text-ash dark:text-hairline">Monthly reports</span>
+ </div>
+ </div>
+
+ </div>
+ </section>
+
+ <!-- =========================================================================
+ 4. HOW WE WORK (5 Steps: Audit, Strategy, Optimise, Build authority, Report)
+ ========================================================================= -->
+ <section class="py-20 sm:py-28 bg-soft-cloud dark:bg-[#0E0E10] border-t border-hairline/80 dark:border-charcoal/80 transition-colors">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ 
+ <div class="text-center max-w-3xl mx-auto mb-16">
+ <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-soft-cloud border border-hairline text-[#111111] text-xs font-medium uppercase tracking-wider mb-4">
+ <span>Our Systematic Process</span>
+ </div>
+ <h2 class="text-3xl sm:text-4xl lg:text-5xl font-medium text-ink dark:text-white tracking-tight leading-tight">
+ How We Work. 5 Clear Steps to Rank #1.
+ </h2>
+ <p class="mt-4 text-base sm:text-lg text-mute dark:text-mute">
+ A disciplined, step-by-step roadmap tailored specifically for local competition in Nagpur.
+ </p>
+ </div>
+
+ <div class="grid grid-cols-1 md:grid-cols-5 gap-6 relative">
+ 
+ <!-- Step 1: Audit -->
+ <div class="p-6 rounded-none bg-white dark:bg-ink border border-hairline dark:border-charcoal relative flex flex-col justify-between">
+ <div>
+ <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-[#111111] text-white mb-4">
+ Step 1
+ </span>
+ <h3 class="text-lg font-medium text-ink dark:text-white mb-2">Audit</h3>
+ <p class="text-xs sm:text-sm text-mute dark:text-mute leading-relaxed">
+ We inspect your current profile, citation errors, competitor positions in Nagpur, and website speed bottlenecks.
+ </p>
+ </div>
+ </div>
+
+ <!-- Step 2: Strategy -->
+ <div class="p-6 rounded-none bg-white dark:bg-ink border border-hairline dark:border-charcoal relative flex flex-col justify-between">
+ <div>
+ <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-[#111111] text-white mb-4">
+ Step 2
+ </span>
+ <h3 class="text-lg font-medium text-ink dark:text-white mb-2">Strategy</h3>
+ <p class="text-xs sm:text-sm text-mute dark:text-mute leading-relaxed">
+ We map out targeted Nagpur keywords, prioritize high-value services, and define neighborhood focus zones.
+ </p>
+ </div>
+ </div>
+
+ <!-- Step 3: Optimise -->
+ <div class="p-6 rounded-none bg-white dark:bg-ink border border-hairline dark:border-charcoal relative flex flex-col justify-between">
+ <div>
+ <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-[#111111] text-white mb-4">
+ Step 3
+ </span>
+ <h3 class="text-lg font-medium text-ink dark:text-white mb-2">Optimise</h3>
+ <p class="text-xs sm:text-sm text-mute dark:text-mute leading-relaxed">
+ We overhaul your Google Business Profile categories, fix technical site errors, and refine on-page metadata.
+ </p>
+ </div>
+ </div>
+
+ <!-- Step 4: Build Authority -->
+ <div class="p-6 rounded-none bg-white dark:bg-ink border border-hairline dark:border-charcoal relative flex flex-col justify-between">
+ <div>
+ <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-[#111111] text-white mb-4">
+ Step 4
+ </span>
+ <h3 class="text-lg font-medium text-ink dark:text-white mb-2">Build Authority</h3>
+ <p class="text-xs sm:text-sm text-mute dark:text-mute leading-relaxed">
+ We create local citations, implement automated review funnels, and earn trusted local references across Nagpur.
+ </p>
+ </div>
+ </div>
+
+ <!-- Step 5: Report & Improve -->
+ <div class="p-6 rounded-none bg-white dark:bg-ink border border-hairline dark:border-charcoal relative flex flex-col justify-between">
+ <div>
+ <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-[#111111] text-white mb-4">
+ Step 5
+ </span>
+ <h3 class="text-lg font-medium text-ink dark:text-white mb-2">Report & Improve</h3>
+ <p class="text-xs sm:text-sm text-mute dark:text-mute leading-relaxed">
+ You receive concise monthly reports tracking calls, directions, and rankings with proactive ongoing refinements.
+ </p>
+ </div>
+ </div>
+
+ </div>
+
+ </div>
+ </section>
+
+ <!-- =========================================================================
+ 5. GOOGLE MAPS RANKING EXPLAINER (Inline SVG Visual of Map Pack #8 -> #1)
+ ========================================================================= -->
+ <MapPackExplainer />
+
+ <!-- =========================================================================
+ 6. TESTIMONIALS PREVIEW (Placeholders for 2 video cards + 3 Google reviews)
+ ========================================================================= -->
+ <TestimonialsPreview />
+
+ <!-- =========================================================================
+ 7. LATEST BLOG POSTS (3 newest posts from collection)
+ ========================================================================= -->
+ <LatestBlogPosts />
+
+ <!-- =========================================================================
+ 8. FREE GMB / SEO AUDIT MINI FORM
+ ========================================================================= -->
+ <AuditFormSection />
+
+ <!-- =========================================================================
+ 9. FAQ SECTION (8 specific questions with automated FAQPage schema)
+ ========================================================================= -->
+ <FAQ
+ title="Frequently Asked Questions About Nagpur SEO"
+ subtitle="Clear, straightforward answers about ranking on Google Search and Google Maps in Nagpur."
+ items={homeFaqs}
+ />
+
+ <!-- =========================================================================
+ 10. REUSABLE CTABAND (Pre-footer high-impact call to action)
+ ========================================================================= -->
+ <CTABand
+ title="Ready to Rank #1 on Google Maps in Nagpur?"
+ description="Stop letting competitors in your locality take all the customer calls. Claim your free local strategy session today."
+ primaryCtaText="Book Strategy Call Now"
+ primaryCtaHref="/contact"
+ />
+
+</BaseLayout>

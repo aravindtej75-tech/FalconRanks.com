@@ -1,0 +1,120 @@
+---
+import { siteConfig } from "../../config/site";
+---
+
+<section id="audit-form-section" class="py-20 sm:py-28 bg-white dark:bg-[#0B0B0C] border-t border-hairline/80 dark:border-charcoal/80 transition-colors">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ 
+ <div class="rounded-none border border-hairline dark:border-charcoal bg-soft-cloud dark:bg-ink/60 p-8 sm:p-12 ">
+ 
+ <div class="text-center max-w-2xl mx-auto mb-10">
+ <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-soft-cloud border border-hairline text-[#111111] text-xs font-medium uppercase tracking-wider mb-4">
+ <span>Zero Obligation • Nagpur Exclusive</span>
+ </div>
+
+ <h2 class="text-3xl sm:text-4xl font-medium text-ink dark:text-white tracking-tight leading-tight">
+ Request Your Free Google Maps & SEO Audit.
+ </h2>
+
+ <p class="mt-3 text-sm sm:text-base text-mute dark:text-mute">
+ Find out why competitors in your Nagpur locality are getting the customer calls and where your Google Business Profile is leaking visibility.
+ </p>
+ </div>
+
+ <!-- Mini Audit Form -->
+ <form action="/contact" method="GET" class="space-y-4 max-w-2xl mx-auto">
+ <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+ <div>
+ <label for="audit-name" class="block text-xs font-medium text-ash dark:text-stone uppercase tracking-wider mb-2">
+ Your Name *
+ </label>
+ <input
+ type="text"
+ id="audit-name"
+ name="name"
+ required
+ placeholder="e.g. Rahul Sharma"
+ class="w-full px-4 py-3 text-sm rounded-none bg-white dark:bg-charcoal border border-stone dark:border-ash text-ink dark:text-white placeholder-mute focus:outline-none focus:ring-2 focus:ring-[#111111]"
+ />
+ </div>
+
+ <div>
+ <label for="audit-phone" class="block text-xs font-medium text-ash dark:text-stone uppercase tracking-wider mb-2">
+ Phone / WhatsApp *
+ </label>
+ <input
+ type="tel"
+ id="audit-phone"
+ name="phone"
+ required
+ placeholder="e.g. +91 98765 43210"
+ class="w-full px-4 py-3 text-sm rounded-none bg-white dark:bg-charcoal border border-stone dark:border-ash text-ink dark:text-white placeholder-mute focus:outline-none focus:ring-2 focus:ring-[#111111]"
+ />
+ </div>
+ </div>
+
+ <div>
+ <label for="audit-biz" class="block text-xs font-medium text-ash dark:text-stone uppercase tracking-wider mb-2">
+ Website URL or Google Business Name *
+ </label>
+ <input
+ type="text"
+ id="audit-biz"
+ name="business_or_website"
+ required
+ placeholder="e.g. Nagpur Dental Care / yourclinic.com"
+ class="w-full px-4 py-3 text-sm rounded-none bg-white dark:bg-charcoal border border-stone dark:border-ash text-ink dark:text-white placeholder-mute focus:outline-none focus:ring-2 focus:ring-[#111111]"
+ />
+ </div>
+
+ <div>
+ <label for="audit-locality" class="block text-xs font-medium text-ash dark:text-stone uppercase tracking-wider mb-2">
+ Nagpur Locality / Neighborhood
+ </label>
+ <select
+ id="audit-locality"
+ name="locality"
+ class="w-full px-4 py-3 text-sm rounded-none bg-white dark:bg-charcoal border border-stone dark:border-ash text-ink dark:text-white focus:outline-none focus:ring-2 focus:ring-[#111111]"
+ >
+ <option value="">Select your area in Nagpur (Optional)</option>
+ {siteConfig.nagpurAreas.map((area) => (
+ <option value={area}>{area}</option>
+ ))}
+ </select>
+ </div>
+
+ <div class="pt-2">
+ <button
+ type="submit"
+ class="btn-pill btn-pill-accent w-full py-4 text-base font-medium tracking-wide active:scale-[0.99]"
+ >
+ Send My Free Nagpur GMB / SEO Audit &rarr;
+ </button>
+ </div>
+
+ <div class="flex items-center justify-center gap-6 pt-3 text-xs text-mute dark:text-mute">
+ <span class="flex items-center gap-1.5">
+ <svg class="w-4 h-4 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+ </svg>
+ No automated junk
+ </span>
+ <span class="flex items-center gap-1.5">
+ <svg class="w-4 h-4 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+ </svg>
+ 100% confidential
+ </span>
+ <span class="flex items-center gap-1.5">
+ <svg class="w-4 h-4 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+ </svg>
+ Nagpur businesses only
+ </span>
+ </div>
+ </form>
+
+ </div>
+
+ </div>
+</section>

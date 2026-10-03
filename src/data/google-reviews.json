@@ -1,0 +1,100 @@
+{
+  "_meta": {
+    "isPlaceholder": true,
+    "warning": "⚠️ ALL DATA BELOW IS PLACEHOLDER. Do NOT publish this site with these reviews. Replace with real Google reviews before going live.",
+    "howToConnect": {
+      "option_a_google_places_api": {
+        "description": "Fetch real reviews at build time using Google Places API (no client-side cost). Create a build script at scripts/fetch-reviews.ts that calls the Places API and overwrites this file, then run it as part of your CI/CD pipeline.",
+        "env_var": "GOOGLE_PLACES_API_KEY",
+        "places_id_env_var": "GOOGLE_PLACE_ID",
+        "example_endpoint": "https://maps.googleapis.com/maps/api/place/details/json?place_id=YOUR_PLACE_ID&fields=name,rating,user_ratings_total,reviews&key=YOUR_API_KEY",
+        "note": "Free tier allows ~1,000 requests/day. Run at build time, not on every page load."
+      },
+      "option_b_embed_widget": {
+        "description": "Use a third-party widget like Elfsight (elfsight.com/google-reviews-widget) or Trustindex (trustindex.io) for zero-code live Google review display. Replace the ReviewsSection component with their embed snippet.",
+        "elfsight_pricing": "From $9/month",
+        "trustindex_pricing": "Free plan available"
+      }
+    },
+    "aggregate_rating_note": "AggregateRating schema is intentionally suppressed while isPlaceholder=true. Set isPlaceholder to false and provide real data to enable it."
+  },
+  "placeId": "[PLACEHOLDER: Your Google Place ID — find it at https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder]",
+  "businessName": "Falcon Ranks",
+  "overallRating": 0,
+  "reviewCount": 0,
+  "googleReviewUrl": "[PLACEHOLDER: Your Google review URL — get it from your Google Business Profile dashboard under 'Get more reviews']",
+  "reviews": [
+    {
+      "id": "placeholder-1",
+      "isPlaceholder": true,
+      "authorName": "[PLACEHOLDER: Real Client Name]",
+      "authorInitial": "P",
+      "profilePhotoUrl": null,
+      "rating": 5,
+      "relativeTimeDescription": "a month ago",
+      "text": "[PLACEHOLDER: Authentic Google review from a Nagpur business owner will appear here. Do not publish fake reviews — they violate Google's policies and can result in penalties.]",
+      "area": "Dharampeth, Nagpur",
+      "service": "Google Maps SEO"
+    },
+    {
+      "id": "placeholder-2",
+      "isPlaceholder": true,
+      "authorName": "[PLACEHOLDER: Real Client Name]",
+      "authorInitial": "P",
+      "profilePhotoUrl": null,
+      "rating": 5,
+      "relativeTimeDescription": "2 months ago",
+      "text": "[PLACEHOLDER: Authentic Google review from a Nagpur business owner will appear here. Do not publish fake reviews — they violate Google's policies and can result in penalties.]",
+      "area": "Manish Nagar, Nagpur",
+      "service": "SEO"
+    },
+    {
+      "id": "placeholder-3",
+      "isPlaceholder": true,
+      "authorName": "[PLACEHOLDER: Real Client Name]",
+      "authorInitial": "P",
+      "profilePhotoUrl": null,
+      "rating": 5,
+      "relativeTimeDescription": "3 months ago",
+      "text": "[PLACEHOLDER: Authentic Google review from a Nagpur business owner will appear here. Do not publish fake reviews — they violate Google's policies and can result in penalties.]",
+      "area": "Sadar, Nagpur",
+      "service": "Web Development"
+    },
+    {
+      "id": "placeholder-4",
+      "isPlaceholder": true,
+      "authorName": "[PLACEHOLDER: Real Client Name]",
+      "authorInitial": "P",
+      "profilePhotoUrl": null,
+      "rating": 5,
+      "relativeTimeDescription": "4 months ago",
+      "text": "[PLACEHOLDER: Authentic Google review from a Nagpur business owner will appear here. Do not publish fake reviews — they violate Google's policies and can result in penalties.]",
+      "area": "Wardha Road, Nagpur",
+      "service": "Google Maps SEO"
+    },
+    {
+      "id": "placeholder-5",
+      "isPlaceholder": true,
+      "authorName": "[PLACEHOLDER: Real Client Name]",
+      "authorInitial": "P",
+      "profilePhotoUrl": null,
+      "rating": 5,
+      "relativeTimeDescription": "5 months ago",
+      "text": "[PLACEHOLDER: Authentic Google review from a Nagpur business owner will appear here. Do not publish fake reviews — they violate Google's policies and can result in penalties.]",
+      "area": "Civil Lines, Nagpur",
+      "service": "Local SEO"
+    },
+    {
+      "id": "placeholder-6",
+      "isPlaceholder": true,
+      "authorName": "[PLACEHOLDER: Real Client Name]",
+      "authorInitial": "P",
+      "profilePhotoUrl": null,
+      "rating": 5,
+      "relativeTimeDescription": "6 months ago",
+      "text": "[PLACEHOLDER: Authentic Google review from a Nagpur business owner will appear here. Do not publish fake reviews — they violate Google's policies and can result in penalties.]",
+      "area": "Sitabuldi, Nagpur",
+      "service": "Web Development"
+    }
+  ]
+}

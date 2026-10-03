@@ -1,0 +1,98 @@
+---
+import { getFAQPageSchema, type FAQItem } from "../../utils/jsonLd";
+
+export interface Props {
+ title?: string;
+ subtitle?: string;
+ items?: FAQItem[];
+ id?: string;
+}
+
+const defaultFAQs: FAQItem[] = [
+ {
+ question: "Do you provide Local SEO and web development services outside Nagpur?",
+ answer: "No. Falcon Ranks serves businesses EXCLUSIVELY in Nagpur, Maharashtra. By focusing 100% of our resources on Nagpur localities—such as Dharampeth, Sadar, Sitabuldi, and Manish Nagar—we possess deep, unmatched local ranking insights.",
+ },
+ {
+ question: "How long does it take for a Nagpur business to rank on Google Maps (3-Pack)?",
+ answer: "Typically, local Map Pack movements in Nagpur appear within 45 to 90 days, depending on existing profile health, locality competition, citation accuracy, and authentic review velocity.",
+ },
+ {
+ question: "Why should our Nagpur business choose Falcon Ranks over general Indian agencies?",
+ answer: "Pan-India agencies treat Nagpur like any generic tier-2 query. We understand Nagpur's micro-neighborhood search dynamics, physical competitor density across Wardha Road vs Sadar, and build localized topical authority that actually drives store footfalls and customer phone calls.",
+ },
+ {
+ question: "Can you guarantee the #1 ranking on Google for our business in Nagpur?",
+ answer: "No legitimate agency can guarantee #1 placement because Google controls its proprietary algorithms. However, we guarantee strict adherence to Google Webmaster Guidelines, high-performance web engineering, and rigorous local citation workflows that maximize your competitive ranking probability.",
+ },
+ {
+ question: "What does the free Google Business Profile / SEO audit include?",
+ answer: "Our audit analyzes your current Nagpur Google Business Profile completeness, review sentiment, local citation consistency across Indian directories, website Core Web Vitals speed, and competitive ranking gap against top Nagpur rivals.",
+ },
+];
+
+const {
+ title = "Frequently Asked Questions",
+ subtitle = "Clear, transparent answers about Local SEO & Web Development for businesses in Nagpur.",
+ items = defaultFAQs,
+ id = "faq-section",
+} = Astro.props;
+
+const faqSchema = getFAQPageSchema(items);
+---
+
+<!-- Output FAQPage Schema for Rich Snippets -->
+{faqSchema && (
+ <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+)}
+
+<section id={id} class="py-20 lg:py-28 bg-white dark:bg-[#0B0B0C] border-t border-hairline/80 dark:border-charcoal/80 transition-colors">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ 
+ <!-- Section Header -->
+ <div class="text-center mb-14">
+ <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-soft-cloud border border-hairline text-[#111111] text-xs font-medium uppercase tracking-wider mb-4">
+ <span>Nagpur Local SEO FAQ</span>
+ </div>
+ <h2 class="text-3xl sm:text-4xl lg:text-5xl font-medium text-ink dark:text-white tracking-tight leading-tight">
+ {title}
+ </h2>
+ <p class="mt-4 text-base sm:text-lg text-mute dark:text-mute max-w-2xl mx-auto">
+ {subtitle}
+ </p>
+ </div>
+
+ <!-- Accordion Items -->
+ <div class="space-y-4">
+ {items.map((item, index) => (
+ <details
+ class="group rounded-none border border-hairline dark:border-charcoal bg-soft-cloud/50 dark:bg-ink/40 hover:border-stone dark:hover:border-ash transition-all duration-200 overflow-hidden"
+ open={index === 0}
+ >
+ <summary class="flex items-center justify-between p-5 sm:p-6 cursor-pointer list-none select-none text-left focus-visible:outline-2 focus-visible:outline-[#111111] rounded-none">
+ <span class="text-base sm:text-lg font-medium text-ink dark:text-hairline-soft pr-4 group-hover:text-[#111111] dark:group-hover:text-[#111111] transition-colors">
+ {item.question}
+ </span>
+ <div class="shrink-0 w-8 h-8 rounded-full bg-hairline/70 dark:bg-charcoal flex items-center justify-center text-mute dark:text-stone group-open:rotate-180 group-open:bg-[#111111] group-open:text-white transition-all duration-200">
+ <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+ </svg>
+ </div>
+ </summary>
+ <div class="px-5 sm:px-6 pb-6 pt-1 text-sm sm:text-base text-mute dark:text-mute leading-relaxed border-t border-hairline-soft dark:border-charcoal/60 mt-1">
+ <p>{item.answer}</p>
+ </div>
+ </details>
+ ))}
+ </div>
+
+ <!-- Bottom prompt -->
+ <div class="mt-10 text-center text-sm text-mute dark:text-mute">
+ Have a specific question about your Nagpur location?
+ <a href="/contact" class="font-medium text-[#111111] hover:underline underline-offset-4 ml-1">
+ Speak with our local specialist &rarr;
+ </a>
+ </div>
+
+ </div>
+</section>

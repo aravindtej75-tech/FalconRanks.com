@@ -1,0 +1,92 @@
+---
+import SEO, { type Props as SEOProps } from "../components/common/SEO.astro";
+import Header from "../components/layout/Header.astro";
+import Footer from "../components/layout/Footer.astro";
+import FloatingActions from "../components/layout/FloatingActions.astro";
+import MobileBottomBar from "../components/layout/MobileBottomBar.astro";
+import { getLocalBusinessSchema } from "../utils/jsonLd";
+import "../styles/global.css";
+
+export interface Props extends SEOProps {
+ showFloatingActions?: boolean;
+}
+
+const {
+ showFloatingActions = true,
+ schema,
+ ...seoProps
+} = Astro.props;
+
+// Combine local business organization schema with any page-specific schema
+const localBusinessSchema = getLocalBusinessSchema();
+const mergedSchemas = schema
+ ? [localBusinessSchema, ...(Array.isArray(schema) ? schema : [schema])]
+ : [localBusinessSchema];
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+ <head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <!-- Favicons: SVG first, then raster fallbacks for older browsers -->
+ <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+ <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+ <link rel="icon" type="image/png" sizes="2000x2000" href="/favicon.png" />
+ <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+ <link rel="manifest" href="/site.webmanifest" />
+ <meta name="theme-color" content="#ffffff" />
+ <link rel="alternate" type="application/rss+xml" title="Falcon Ranks Blog — Nagpur Local SEO" href="/rss.xml" />
+ <meta name="generator" content={Astro.generator} />
+
+ <!-- Fonts: Bebas Neue (display) + Inter (UI) per DESIGN.md type roles.
+ Both swap without layout shift via display=swap. -->
+ <link rel="preconnect" href="https://fonts.googleapis.com" />
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+ <link
+ href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap"
+ rel="stylesheet"
+ />
+
+ <!-- SEO Meta & Structured Data -->
+ <SEO {...seoProps} schema={mergedSchemas} />
+
+ <!-- Inline Script to prevent Theme Flash of Unstyled Content (FOUC) -->
+ <script is:inline>
+ (function () {
+ const storedTheme = localStorage.getItem("theme");
+ const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+ if (storedTheme === "dark" || (!storedTheme && prefersDark)) {
+ document.documentElement.classList.add("dark");
+ } else {
+ document.documentElement.classList.remove("dark");
+ }
+ })();
+ </script>
+ </head>
+ <body class="min-h-screen bg-canvas text-main antialiased selection:bg-[#111111] selection:text-white flex flex-col pb-16 md:pb-0">
+ 
+ <!-- Accessibility Skip Link -->
+ <a href="#main-content" class="skip-to-content">
+ Skip to main content
+ </a>
+
+ <!-- Sticky Header -->
+ <Header />
+
+ <!-- Main Page Content Slot -->
+ <main id="main-content" class="flex-1 w-full focus:outline-none">
+ <slot />
+ </main>
+
+ <!-- Global Floating Action Buttons (Desktop) -->
+ {showFloatingActions && <FloatingActions />}
+
+ <!-- Mobile Fixed Bottom Action Bar -->
+ {showFloatingActions && <MobileBottomBar />}
+
+ <!-- Agency Footer -->
+ <Footer />
+
+ </body>
+</html>

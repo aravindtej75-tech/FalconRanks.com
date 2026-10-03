@@ -1,0 +1,226 @@
+---
+import { siteConfig } from "../../config/site";
+import { headerNav } from "../../config/navigation";
+import ThemeToggle from "../common/ThemeToggle.astro";
+import BrandLogo from "../common/BrandLogo.astro";
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 w-full border-b border-hairline/80 dark:border-charcoal/80 bg-white/85 dark:bg-[#0B0B0C]/85 backdrop-blur-md transition-colors duration-200">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="flex items-center justify-between h-20">
+ 
+ <!-- Brand Logo -->
+ <a
+ href="/"
+ class="group flex items-center rounded-none p-1 -m-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
+ aria-label="Falcon Ranks — home"
+ >
+ <BrandLogo height={40} class="h-9 sm:h-11" />
+ </a>
+
+ <!-- Desktop Navigation -->
+ <nav class="hidden lg:flex items-center gap-1 font-medium text-sm text-ash dark:text-hairline">
+ {headerNav.map((item) => {
+ if (item.children) {
+ return (
+ <div class="relative group">
+ <button
+ type="button"
+ aria-expanded="false"
+ aria-haspopup="true"
+ class="flex items-center gap-1.5 px-3.5 py-2 rounded-full hover:text-ink dark:hover:text-white hover:bg-hairline-soft dark:hover:bg-charcoal/80 transition-colors focus-visible:outline-2 focus-visible:outline-[#111111]"
+ >
+ <span>{item.title}</span>
+ <svg class="w-4 h-4 text-mute group-hover:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+ </svg>
+ </button>
+
+ <!-- Dropdown Menu -->
+ <div class="absolute left-0 mt-1 w-80 rounded-none bg-white dark:bg-ink p-2 border border-hairline dark:border-charcoal opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:pointer-events-auto transition-all duration-200">
+ <div class="px-3 py-2 border-b border-hairline-soft dark:border-charcoal mb-1">
+ <p class="text-xs uppercase tracking-wider text-mute font-medium">Nagpur Focused Services</p>
+ </div>
+ {item.children.map((child) => (
+ <a
+ href={child.href}
+ class="block p-3 rounded-none hover:bg-soft-cloud dark:hover:bg-charcoal/70 transition-colors group/sub"
+ >
+ <div class="text-sm font-medium text-ink dark:text-white group-hover/sub:text-[#111111] transition-colors">
+ {child.title}
+ </div>
+ <p class="text-xs text-mute dark:text-mute font-normal line-clamp-2 mt-0.5">
+ {child.description}
+ </p>
+ </a>
+ ))}
+ </div>
+ </div>
+ );
+ }
+
+ const isActive = currentPath === item.href || (item.href !== "/" && currentPath.startsWith(item.href));
+ return (
+ <a
+ href={item.href}
+ class={`px-3.5 py-2 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-[#111111] ${
+ isActive
+ ? "text-[#111111] bg-soft-cloud font-medium"
+ : "hover:text-ink dark:hover:text-white hover:bg-hairline-soft dark:hover:bg-charcoal/80"
+ }`}
+ >
+ {item.title}
+ </a>
+ );
+ })}
+ </nav>
+
+ <!-- Desktop Right Actions: Theme Toggle + Book Strategy Call Button -->
+ <div class="hidden lg:flex items-center gap-3">
+ <ThemeToggle />
+ <a
+ href="/contact"
+ class="btn-pill btn-pill-accent px-6 py-2.5 text-sm active:scale-[0.98]"
+ >
+ Book Strategy Call
+ </a>
+ </div>
+
+ <!-- Mobile Right Area: Theme Toggle & Hamburger -->
+ <div class="flex items-center gap-2 lg:hidden">
+ <ThemeToggle />
+ <button
+ id="mobile-menu-toggle"
+ type="button"
+ aria-expanded="false"
+ aria-controls="mobile-nav-drawer"
+ aria-label="Toggle navigation menu"
+ class="inline-flex items-center justify-center p-2.5 rounded-full border border-hairline dark:border-charcoal text-ash dark:text-hairline hover:bg-hairline-soft dark:hover:bg-charcoal transition-colors focus-visible:outline-2 focus-visible:outline-[#111111]"
+ >
+ <svg id="hamburger-icon" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+ </svg>
+ <svg id="close-icon" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+ </svg>
+ </button>
+ </div>
+
+ </div>
+ </div>
+
+ <!-- Mobile Drawer Backdrop & Menu -->
+ <div
+ id="mobile-nav-backdrop"
+ class="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 hidden opacity-0 transition-opacity duration-200 lg:hidden"
+ aria-hidden="true"
+ ></div>
+
+ <div
+ id="mobile-nav-drawer"
+class="fixed top-20 right-0 bottom-0 w-full sm:w-80 bg-white dark:bg-[#111113] border-l border-hairline dark:border-charcoal z-50 flex flex-col p-6 translate-x-full transition-transform duration-300 ease-out overflow-y-auto lg:hidden"
+  aria-label="Mobile navigation"
+  >
+  <!-- Navigation Links -->
+ <div class="flex flex-col gap-1 text-base font-medium text-charcoal dark:text-hairline-soft">
+ <a href="/" class="px-4 py-3 rounded-none hover:bg-hairline-soft dark:hover:bg-charcoal transition-colors">Home</a>
+ 
+ <!-- Mobile Services Accordion -->
+ <details class="group/m-services">
+ <summary class="flex items-center justify-between px-4 py-3 rounded-none hover:bg-hairline-soft dark:hover:bg-charcoal cursor-pointer list-none">
+ <span>Services</span>
+ <svg class="w-4 h-4 text-mute group-open/m-services:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+ </svg>
+ </summary>
+ <div class="pl-4 pr-2 py-2 flex flex-col gap-1 border-l-2 border-hairline ml-4 my-1">
+ <a href="/services/google-maps-seo" class="px-3 py-2 text-sm rounded-none hover:text-[#111111] hover:bg-soft-cloud dark:hover:bg-charcoal/50">Google Maps / Local SEO</a>
+ <a href="/services/seo" class="px-3 py-2 text-sm rounded-none hover:text-[#111111] hover:bg-soft-cloud dark:hover:bg-charcoal/50">SEO Services</a>
+ <a href="/services/web-development" class="px-3 py-2 text-sm rounded-none hover:text-[#111111] hover:bg-soft-cloud dark:hover:bg-charcoal/50">Web Development</a>
+ <a href="/services" class="px-3 py-2 text-sm font-medium text-[#111111]">View All Services &rarr;</a>
+ </div>
+ </details>
+
+ <a href="/about" class="px-4 py-3 rounded-none hover:bg-hairline-soft dark:hover:bg-charcoal transition-colors">About</a>
+ <a href="/testimonials" class="px-4 py-3 rounded-none hover:bg-hairline-soft dark:hover:bg-charcoal transition-colors">Testimonials</a>
+ <a href="/blog" class="px-4 py-3 rounded-none hover:bg-hairline-soft dark:hover:bg-charcoal transition-colors">Blog</a>
+ <a href="/contact" class="px-4 py-3 rounded-none hover:bg-hairline-soft dark:hover:bg-charcoal transition-colors">Contact</a>
+ </div>
+
+ <!-- Mobile Drawer Bottom CTA -->
+ <div class="mt-auto pt-6 border-t border-hairline dark:border-charcoal flex flex-col gap-3">
+ <a
+ href="/contact"
+ class="btn-pill btn-pill-accent w-full py-3 text-center text-sm "
+ >
+ Book Strategy Call
+ </a>
+ <a
+ href={siteConfig.whatsappUrl}
+ target="_blank"
+ rel="noopener noreferrer"
+ class="btn-pill btn-pill-secondary w-full py-3 text-center text-sm flex items-center justify-center gap-2"
+ >
+ <span>WhatsApp: {siteConfig.phoneDisplay}</span>
+ </a>
+ </div>
+ </div>
+</header>
+
+<script>
+ function setupMobileMenu() {
+ const toggleBtn = document.getElementById("mobile-menu-toggle");
+ const drawer = document.getElementById("mobile-nav-drawer");
+ const backdrop = document.getElementById("mobile-nav-backdrop");
+ const hamburgerIcon = document.getElementById("hamburger-icon");
+ const closeIcon = document.getElementById("close-icon");
+
+ if (!toggleBtn || !drawer || !backdrop || !hamburgerIcon || !closeIcon) return;
+
+ let isOpen = false;
+
+ function openMenu() {
+ isOpen = true;
+ toggleBtn?.setAttribute("aria-expanded", "true");
+ drawer?.classList.remove("translate-x-full");
+ backdrop?.classList.remove("hidden");
+ setTimeout(() => backdrop?.classList.remove("opacity-0"), 10);
+ hamburgerIcon?.classList.add("hidden");
+ closeIcon?.classList.remove("hidden");
+ document.body.style.overflow = "hidden";
+ }
+
+ function closeMenu() {
+ isOpen = false;
+ toggleBtn?.setAttribute("aria-expanded", "false");
+ drawer?.classList.add("translate-x-full");
+ backdrop?.classList.add("opacity-0");
+ setTimeout(() => backdrop?.classList.add("hidden"), 200);
+ hamburgerIcon?.classList.remove("hidden");
+ closeIcon?.classList.add("hidden");
+ document.body.style.overflow = "";
+ }
+
+ toggleBtn.addEventListener("click", () => {
+ if (isOpen) {
+ closeMenu();
+ } else {
+ openMenu();
+ }
+ });
+
+ backdrop.addEventListener("click", closeMenu);
+
+ // Close on Escape
+ document.addEventListener("keydown", (e) => {
+ if (e.key === "Escape" && isOpen) {
+ closeMenu();
+ }
+ });
+ }
+
+ setupMobileMenu();
+ document.addEventListener("astro:after-swap", setupMobileMenu);
+</script>

@@ -1,0 +1,73 @@
+---
+import { siteConfig } from "../../config/site";
+
+export interface Props {
+ title?: string;
+ description?: string;
+ primaryCtaText?: string;
+ primaryCtaHref?: string;
+}
+
+const {
+ title = "Ready to Dominate Google Search & Google Maps in Nagpur?",
+ description = "Get a tailored local SEO roadmap and high-speed web strategy built specifically for your Nagpur business. No generic fluff—only results.",
+ primaryCtaText = "Book Free Strategy Call",
+ primaryCtaHref = "/contact",
+} = Astro.props;
+---
+
+<section class="py-16 sm:py-24 relative overflow-hidden bg-ink text-white border-t border-charcoal">
+ <!-- Subtle background glow accent -->
+ <div class="absolute -top-24 -right-24 w-96 h-96 bg-[#111111]/15 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+ <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-[#111111]/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+ <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+ 
+ <!-- Nagpur Exclusivity Pill -->
+ <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-medium tracking-wider uppercase mb-6 text-hairline">
+ <span class="w-2 h-2 rounded-full bg-[#111111] animate-pulse"></span>
+ <span>Exclusively For Nagpur Businesses</span>
+ </div>
+
+ <!-- Main Headline -->
+ <h2 class="text-3xl sm:text-5xl font-medium tracking-tight leading-tight max-w-3xl mx-auto">
+ {title}
+ </h2>
+
+ <!-- Subtitle -->
+ <p class="mt-6 text-base sm:text-xl text-stone max-w-2xl mx-auto leading-relaxed">
+ {description}
+ </p>
+
+ <!-- Action Buttons -->
+ <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+ <a
+ href={primaryCtaHref}
+ class="btn-pill btn-pill-accent w-full sm:w-auto px-8 py-4 text-base active:scale-[0.98]"
+ >
+ <span>{primaryCtaText}</span>
+ <svg class="w-5 h-5 ml-2 -mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+ </svg>
+ </a>
+
+ <a
+ href={siteConfig.whatsappUrl}
+ target="_blank"
+ rel="noopener noreferrer"
+ class="btn-pill w-full sm:w-auto px-8 py-4 text-base bg-white/10 hover:bg-white/15 text-white border border-white/20 active:scale-[0.98]"
+ >
+ <svg class="w-5 h-5 mr-2 fill-[#25D366]" viewBox="0 0 24 24">
+ <path d="M12.031 2C6.495 2 2 6.495 2 12.031c0 1.905.534 3.687 1.464 5.215L2 22l4.912-1.428a9.98 9.98 0 005.119 1.459h.005c5.535 0 10.03-4.495 10.03-10.031 0-2.678-1.042-5.195-2.936-7.089A9.96 9.96 0 0012.031 2zm5.871 14.155c-.244.685-1.417 1.306-1.956 1.388-.518.077-1.196.111-3.876-.983-3.235-1.32-5.323-4.577-5.485-4.79-.161-.214-1.31-1.745-1.31-3.327 0-1.583.829-2.361 1.122-2.684.293-.323.64-.403.854-.403.214 0 .428 0 .616.01.202.01.472-.077.739.564.275.663.937 2.285 1.018 2.45.081.164.135.358.027.573-.108.214-.162.348-.323.535-.161.188-.338.419-.483.563-.162.161-.33.336-.142.658.188.322.836 1.38 1.794 2.233 1.233 1.098 2.274 1.439 2.597 1.599.322.161.512.134.7-.081.188-.214.805-.937 1.019-1.259.214-.322.429-.268.724-.161.295.107 1.874.884 2.196 1.044.322.161.536.241.616.375.08.134.08.777-.164 1.462z" />
+ </svg>
+ <span>Chat on WhatsApp</span>
+ </a>
+ </div>
+
+ <!-- Quick Guarantee / Reassurance -->
+ <p class="mt-6 text-xs text-mute">
+ ⚡ Direct consultation with our Nagpur technical team • 100% Confidential
+ </p>
+
+ </div>
+</section>

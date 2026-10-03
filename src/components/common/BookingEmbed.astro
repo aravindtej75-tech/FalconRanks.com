@@ -1,0 +1,58 @@
+---
+export interface Props {
+ bookingUrl?: string;
+ title?: string;
+}
+
+const {
+ bookingUrl = "https://calendly.com/[PLACEHOLDER-YOUR-USERNAME]/15min",
+ title = "Book a 15-Minute Strategy Call with Falcon Ranks",
+} = Astro.props;
+---
+
+<div class="rounded-none border border-hairline dark:border-charcoal bg-white dark:bg-ink p-6 sm:p-8 ">
+ <div class="text-center max-w-xl mx-auto mb-6">
+ <span class="inline-block px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wider bg-soft-cloud text-[#111111] mb-2">
+ Direct Calendar Scheduling
+ </span>
+ <h3 class="text-xl sm:text-2xl font-medium text-ink dark:text-white tracking-tight">
+ {title}
+ </h3>
+ <p class="text-xs sm:text-sm text-mute dark:text-mute mt-1">
+ Pick a date and time that suits you. A Google Meet / Phone Call link will be sent automatically.
+ </p>
+ </div>
+
+ <!-- Booking Placeholder / Iframe Container -->
+ <div class="relative w-full rounded-none border border-dashed border-stone dark:border-ash bg-soft-cloud dark:bg-charcoal/50 p-6 sm:p-10 text-center min-h-[360px] flex flex-col items-center justify-center">
+ 
+ <div class="w-14 h-14 rounded-none bg-soft-cloud text-[#111111] flex items-center justify-center mb-4">
+ <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+ </svg>
+ </div>
+
+ <h4 class="text-lg font-medium text-ink dark:text-white mb-2">
+ Calendly / Cal.com Iframe Slot
+ </h4>
+
+ <p class="text-xs sm:text-sm text-mute dark:text-mute max-w-md mb-6">
+ Replace <code class="px-2 py-0.5 rounded bg-hairline dark:bg-ash text-xs font-mono text-charcoal dark:text-hairline">bookingUrl</code> in this component with your actual Calendly or Cal.com link to embed your interactive calendar.
+ </p>
+
+ <!-- Fallback / Direct Link Button -->
+ <a
+ href={bookingUrl}
+ target="_blank"
+ rel="noopener noreferrer"
+ class="btn-pill btn-pill-accent px-6 py-3 text-sm "
+ >
+ <span>Open Calendar in New Tab &rarr;</span>
+ </a>
+
+ <p class="text-[11px] text-mute mt-4">
+ Target URL: <span class="font-mono text-mute">{bookingUrl}</span>
+ </p>
+
+ </div>
+</div>

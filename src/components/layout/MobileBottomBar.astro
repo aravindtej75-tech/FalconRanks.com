@@ -1,0 +1,48 @@
+---
+import { siteConfig } from "../../config/site";
+---
+
+<!-- Fixed Mobile Bottom Action Bar -->
+<div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#111113]/95 backdrop-blur-md border-t border-hairline dark:border-charcoal px-3 py-2.5 ">
+ <div class="max-w-md mx-auto grid grid-cols-3 gap-2 items-center">
+ 
+ <!-- Call Button -->
+ <a
+ href={`tel:${siteConfig.phone}`}
+ class="flex flex-col items-center justify-center py-2 px-1 rounded-none bg-hairline-soft dark:bg-charcoal text-charcoal dark:text-hairline active:scale-95 transition-all text-center"
+ aria-label="Call Falcon Ranks"
+ >
+ <svg class="w-5 h-5 text-ash dark:text-hairline mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+ </svg>
+ <span class="text-[11px] font-medium">Call Now</span>
+ </a>
+
+ <!-- WhatsApp Button -->
+ <a
+ href={siteConfig.whatsappUrl}
+ target="_blank"
+ rel="noopener noreferrer"
+ class="flex flex-col items-center justify-center py-2 px-1 rounded-none bg-[#25D366]/10 text-[#128C7E] dark:text-[#25D366] active:scale-95 transition-all text-center border border-[#25D366]/20"
+ aria-label="WhatsApp Falcon Ranks"
+ >
+ <svg class="w-5 h-5 fill-current mb-0.5" viewBox="0 0 24 24">
+ <path d="M12.031 2C6.495 2 2 6.495 2 12.031c0 1.905.534 3.687 1.464 5.215L2 22l4.912-1.428a9.98 9.98 0 005.119 1.459h.005c5.535 0 10.03-4.495 10.03-10.031 0-2.678-1.042-5.195-2.936-7.089A9.96 9.96 0 0012.031 2zm5.871 14.155c-.244.685-1.417 1.306-1.956 1.388-.518.077-1.196.111-3.876-.983-3.235-1.32-5.323-4.577-5.485-4.79-.161-.214-1.31-1.745-1.31-3.327 0-1.583.829-2.361 1.122-2.684.293-.323.64-.403.854-.403.214 0 .428 0 .616.01.202.01.472-.077.739.564.275.663.937 2.285 1.018 2.45.081.164.135.358.027.573-.108.214-.162.348-.323.535-.161.188-.338.419-.483.563-.162.161-.33.336-.142.658.188.322.836 1.38 1.794 2.233 1.233 1.098 2.274 1.439 2.597 1.599.322.161.512.134.7-.081.188-.214.805-.937 1.019-1.259.214-.322.429-.268.724-.161.295.107 1.874.884 2.196 1.044.322.161.536.241.616.375.08.134.08.777-.164 1.462z" />
+ </svg>
+ <span class="text-[11px] font-medium">WhatsApp</span>
+ </a>
+
+ <!-- Book Call Button -->
+ <a
+ href="/contact"
+ class="flex flex-col items-center justify-center py-2 px-1 rounded-none bg-[#111111] text-white active:scale-95 transition-all text-center font-medium "
+ aria-label="Book a free strategy call"
+ >
+ <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+ </svg>
+ <span class="text-[11px]">Book Call</span>
+ </a>
+
+ </div>
+</div>

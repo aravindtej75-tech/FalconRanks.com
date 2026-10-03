@@ -1,0 +1,81 @@
+---
+export interface Props {
+ title: string;
+ description: string;
+ href: string;
+ tag?: string;
+ features?: string[];
+ iconType: "maps" | "seo" | "web";
+}
+
+const { title, description, href, tag, features = [], iconType } = Astro.props;
+---
+
+<div class="group relative flex flex-col justify-between rounded-none border border-hairline dark:border-charcoal bg-white dark:bg-ink/70 p-7 sm:p-8 hover:border-[#111111] dark:hover:border-[#111111] transition-all duration-300">
+ <div>
+ <!-- Top Row: Icon + Tag -->
+ <div class="flex items-center justify-between mb-6">
+ <div class="w-13 h-13 rounded-none bg-soft-cloud dark:bg-soft-cloud text-[#111111] flex items-center justify-center p-3 group-hover:scale-110 transition-transform duration-300">
+ {iconType === "maps" && (
+ <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+ </svg>
+ )}
+ {iconType === "seo" && (
+ <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+ </svg>
+ )}
+ {iconType === "web" && (
+ <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+ </svg>
+ )}
+ </div>
+
+ {tag && (
+ <span class="px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wider bg-hairline-soft dark:bg-charcoal text-ash dark:text-stone border border-hairline dark:border-ash">
+ {tag}
+ </span>
+ )}
+ </div>
+
+ <!-- Title -->
+ <h3 class="text-xl sm:text-2xl font-medium text-ink dark:text-white tracking-tight mb-3 group-hover:text-[#111111] transition-colors">
+ {title}
+ </h3>
+
+ <!-- Description -->
+ <p class="text-sm sm:text-base text-mute dark:text-mute leading-relaxed mb-6">
+ {description}
+ </p>
+
+ <!-- Key Bullet Features -->
+ {features.length > 0 && (
+ <ul class="space-y-2.5 mb-8 border-t border-hairline-soft dark:border-charcoal/80 pt-5">
+ {features.map((feature) => (
+ <li class="flex items-start gap-2.5 text-xs sm:text-sm text-mute dark:text-stone">
+ <svg class="w-4 h-4 text-[#111111] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+ </svg>
+ <span>{feature}</span>
+ </li>
+ ))}
+ </ul>
+ )}
+ </div>
+
+ <!-- Bottom CTA Link -->
+ <div class="pt-4 border-t border-hairline-soft dark:border-charcoal">
+ <a
+ href={href}
+ class="inline-flex items-center gap-2 text-sm font-medium text-ink dark:text-white group-hover:text-[#111111] transition-colors focus-visible:outline-2 focus-visible:outline-[#111111] rounded-none"
+ >
+ <span>Explore Service Details</span>
+ <svg class="w-4 h-4 group-hover:translate-x-1.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+ </svg>
+ </a>
+ </div>
+</div>

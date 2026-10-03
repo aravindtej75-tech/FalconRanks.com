@@ -1,0 +1,29 @@
+{
+  "name": "Falcon Ranks — Nagpur-based SEO & Web Agency",
+  "short_name": "Falcon Ranks",
+  "description": "Nagpur-based SEO, Google Maps SEO and web development agency serving businesses across India and worldwide.",
+  "icons": [
+    {
+      "src": "/favicon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "theme_color": "#FFFFFF",
+  "background_color": "#FFFFFF",
+  "display": "standalone",
+  "start_url": "/"
+}

@@ -1,0 +1,285 @@
+---
+import { siteConfig } from "../../config/site";
+
+export interface Props {
+ formId?: string;
+ source?: string;
+}
+
+const { formId = "contact-form-main", source = "Contact Page" } = Astro.props;
+const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || "YOUR_ACCESS_KEY_HERE";
+---
+
+<div class="rounded-none border border-hairline dark:border-charcoal bg-white dark:bg-ink p-7 sm:p-10 ">
+ 
+ <div class="mb-8">
+ <h3 class="text-2xl sm:text-3xl font-medium text-ink dark:text-white tracking-tight">
+ Send Us a Direct Message
+ </h3>
+ <p class="mt-2 text-sm text-mute dark:text-mute">
+ Fill out the details below. We review your request and get back via WhatsApp or phone call within 2 business hours.
+ </p>
+ </div>
+
+ <form
+ id={formId}
+ method="POST"
+ action="https://api.web3forms.com/submit"
+ class="space-y-5"
+ data-source={source}
+ >
+ <!-- Web3Forms Access Key -->
+ <input type="hidden" name="access_key" value={web3FormsKey} />
+ <input type="hidden" name="subject" value={`New Inquiry from Falcon Ranks Website (${source})`} />
+ <input type="hidden" name="from_name" value="Falcon Ranks Lead Engine" />
+ <input type="hidden" name="to_email" value={siteConfig.email} />
+
+ <!-- Honeypot Spam Prevention Field -->
+ <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off" />
+
+ <!-- Name & Email (Grid) -->
+ <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+ <div>
+ <label for={`${formId}-name`} class="block text-xs font-medium uppercase tracking-wider text-ash dark:text-stone mb-2">
+ Your Name <span class="text-[#111111]">*</span>
+ </label>
+ <input
+ type="text"
+ id={`${formId}-name`}
+ name="name"
+ required
+ placeholder="e.g. Rahul Deshmukh"
+ class="w-full px-4 py-3.5 text-sm rounded-none bg-soft-cloud dark:bg-charcoal/80 border border-stone dark:border-ash text-ink dark:text-white placeholder-mute focus:outline-none focus:ring-2 focus:ring-[#111111] transition-colors"
+ />
+ <p class="error-msg hidden text-xs text-sale mt-1.5"></p>
+ </div>
+
+ <div>
+ <label for={`${formId}-email`} class="block text-xs font-medium uppercase tracking-wider text-ash dark:text-stone mb-2">
+ Email Address <span class="text-[#111111]">*</span>
+ </label>
+ <input
+ type="email"
+ id={`${formId}-email`}
+ name="email"
+ required
+ placeholder="name@business.com"
+ class="w-full px-4 py-3.5 text-sm rounded-none bg-soft-cloud dark:bg-charcoal/80 border border-stone dark:border-ash text-ink dark:text-white placeholder-mute focus:outline-none focus:ring-2 focus:ring-[#111111] transition-colors"
+ />
+ <p class="error-msg hidden text-xs text-sale mt-1.5"></p>
+ </div>
+ </div>
+
+ <!-- Phone Number & Service Required (Grid) -->
+ <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+ <div>
+ <label for={`${formId}-phone`} class="block text-xs font-medium uppercase tracking-wider text-ash dark:text-stone mb-2">
+ Phone / WhatsApp Number <span class="text-[#111111]">*</span>
+ </label>
+ <input
+ type="tel"
+ id={`${formId}-phone`}
+ name="phone"
+ required
+ placeholder="+91 98765 43210"
+ class="w-full px-4 py-3.5 text-sm rounded-none bg-soft-cloud dark:bg-charcoal/80 border border-stone dark:border-ash text-ink dark:text-white placeholder-mute focus:outline-none focus:ring-2 focus:ring-[#111111] transition-colors"
+ />
+ <p class="text-[11px] text-mute dark:text-mute mt-1">10-digit Indian mobile number</p>
+ <p class="error-msg hidden text-xs text-sale mt-1.5"></p>
+ </div>
+
+ <div>
+ <label for={`${formId}-service`} class="block text-xs font-medium uppercase tracking-wider text-ash dark:text-stone mb-2">
+ Service Required <span class="text-[#111111]">*</span>
+ </label>
+ <select
+ id={`${formId}-service`}
+ name="service"
+ required
+ class="w-full px-4 py-3.5 text-sm rounded-none bg-soft-cloud dark:bg-charcoal/80 border border-stone dark:border-ash text-ink dark:text-white focus:outline-none focus:ring-2 focus:ring-[#111111] transition-colors"
+ >
+ <option value="">Select Service</option>
+ <option value="Google Maps SEO / Local SEO">Google Maps SEO / Local SEO</option>
+ <option value="SEO">SEO (Organic Search Ranking)</option>
+ <option value="Web Development">Web Development</option>
+ <option value="Not sure yet">Not sure yet (Need guidance)</option>
+ </select>
+ <p class="error-msg hidden text-xs text-sale mt-1.5"></p>
+ </div>
+ </div>
+
+ <!-- City / Country (Optional) -->
+ <div>
+ <label for={`${formId}-location`} class="block text-xs font-medium uppercase tracking-wider text-ash dark:text-stone mb-2">
+ City / Country <span class="text-mute font-medium normal-case tracking-normal">(Optional)</span>
+ </label>
+ <input
+ type="text"
+ id={`${formId}-location`}
+ name="location"
+ maxlength="100"
+ placeholder="e.g. Nagpur, India &middot; Dubai, UAE &middot; Manchester, UK"
+ class="w-full px-4 py-3.5 text-sm rounded-none bg-soft-cloud dark:bg-charcoal/80 border border-stone dark:border-ash text-ink dark:text-white placeholder-mute focus:outline-none focus:ring-2 focus:ring-[#111111] transition-colors"
+ />
+ <p class="text-[11px] text-mute dark:text-mute mt-1">Where your business is located. We serve clients anywhere.</p>
+ <p class="error-msg hidden text-xs text-sale mt-1.5"></p>
+ </div>
+
+ <!-- Message Field -->
+ <div>
+ <label for={`${formId}-message`} class="block text-xs font-medium uppercase tracking-wider text-ash dark:text-stone mb-2">
+ Message / Business Details <span class="text-[#111111]">*</span>
+ </label>
+ <textarea
+ id={`${formId}-message`}
+ name="message"
+ required
+ rows="4"
+ maxlength="2000"
+ placeholder="Tell us about your business, where you operate, and what you would like to achieve..."
+ class="w-full px-4 py-3.5 text-sm rounded-none bg-soft-cloud dark:bg-charcoal/80 border border-stone dark:border-ash text-ink dark:text-white placeholder-mute focus:outline-none focus:ring-2 focus:ring-[#111111] transition-colors resize-y"
+ ></textarea>
+ <p class="error-msg hidden text-xs text-sale mt-1.5"></p>
+ </div>
+
+ <!-- Consent Checkbox linking to Privacy Policy -->
+ <div class="flex items-start gap-3">
+ <input
+ type="checkbox"
+ id={`${formId}-consent`}
+ name="consent"
+ required
+ class="mt-1 w-4 h-4 rounded text-[#111111] border-stone dark:border-ash focus:ring-[#111111] cursor-pointer"
+ />
+ <label for={`${formId}-consent`} class="text-xs text-mute dark:text-mute leading-normal">
+ I agree to receive a direct call or WhatsApp message regarding my SEO inquiry. I have read and agree to the <a href="/privacy-policy" class="text-[#111111] underline font-medium hover:text-charcoal">Privacy Policy</a>.
+ </label>
+ </div>
+
+ <!-- Submit Button & Feedback Messages -->
+ <div class="pt-2">
+ <button
+ type="submit"
+ class="btn-submit btn-pill btn-pill-accent w-full py-4 text-base font-medium active:scale-[0.99] flex items-center justify-center gap-2"
+ >
+ <span class="btn-text">Send Message to Falcon Ranks &rarr;</span>
+ <svg class="btn-spinner hidden w-5 h-5 animate-spin text-white" fill="none" viewBox="0 0 24 24">
+ <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+ <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+ </svg>
+ </button>
+ </div>
+
+ <!-- Form Response Feedback Alert Boxes -->
+ <div class="form-feedback hidden p-4 rounded-none text-sm" role="alert"></div>
+
+ </form>
+
+</div>
+
+<script>
+ function setupContactForm(formElement: HTMLFormElement) {
+ const feedbackBox = formElement.querySelector<HTMLElement>(".form-feedback");
+ const submitBtn = formElement.querySelector<HTMLButtonElement>(".btn-submit");
+ const btnText = formElement.querySelector<HTMLElement>(".btn-text");
+ const btnSpinner = formElement.querySelector<HTMLElement>(".btn-spinner");
+
+ formElement.addEventListener("submit", async (e) => {
+ e.preventDefault();
+
+ // Reset feedback
+ if (feedbackBox) {
+ feedbackBox.classList.add("hidden");
+ feedbackBox.className = "form-feedback hidden p-4 rounded-none text-sm";
+ }
+
+ // 1. Phone validation (Indian 10-digit, or international format)
+ const phoneInput = formElement.querySelector<HTMLInputElement>("input[name='phone']");
+ if (phoneInput) {
+ const phoneVal = phoneInput.value.trim().replace(/[\s\-()]/g, "");
+ const indianPhoneRegex = /^(\+91)?[6789]\d{9}$/;
+ // International: optional +, 7-15 digits, optional extension
+ const intlPhoneRegex = /^\+?\d{7,15}$/;
+ if (!indianPhoneRegex.test(phoneVal) && !intlPhoneRegex.test(phoneVal)) {
+ if (feedbackBox) {
+ feedbackBox.textContent =
+ "Please enter a valid phone number. Indian numbers can be 10 digits (6, 7, 8, or 9 start); international numbers should include your country code.";
+ feedbackBox.classList.remove("hidden");
+ feedbackBox.classList.add("bg-sale/10", "text-sale", "border", "border-sale/30");
+ }
+ phoneInput.focus();
+ return;
+ }
+ }
+
+ // 2. City / Country validation (optional field, but must be sane if provided)
+ const locationInput = formElement.querySelector<HTMLInputElement>("input[name='location']");
+ if (locationInput) {
+ const locationVal = locationInput.value.trim();
+ const locationValid = locationVal === "" || (locationVal.length >= 2 && locationVal.length <= 100);
+ if (!locationValid) {
+ if (feedbackBox) {
+ feedbackBox.textContent =
+ "Please enter a valid city and country between 2 and 100 characters, or leave the field blank.";
+ feedbackBox.classList.remove("hidden");
+ feedbackBox.classList.add("bg-sale/10", "text-sale", "border", "border-sale/30");
+ }
+ locationInput.focus();
+ return;
+ }
+ }
+
+ // 2. Set loading state
+ if (submitBtn) submitBtn.disabled = true;
+ if (btnText) btnText.textContent = "Sending...";
+ if (btnSpinner) btnSpinner.classList.remove("hidden");
+
+ const formData = new FormData(formElement);
+
+ try {
+ const response = await fetch(formElement.action, {
+ method: "POST",
+ body: formData,
+ headers: {
+ Accept: "application/json",
+ },
+ });
+
+ const data = await response.json().catch(() => ({}));
+
+ if (response.ok && (data.success !== false)) {
+ // Success State
+ formElement.reset();
+ if (feedbackBox) {
+ feedbackBox.innerHTML = `<strong>Thank you!</strong> We have received your message. Our Nagpur-based team will reach out via WhatsApp or phone within 2 business hours, whichever time zone you are in.`;
+ feedbackBox.classList.remove("hidden");
+ feedbackBox.classList.add("bg-emerald-500/10", "text-emerald-600", "dark:text-emerald-400", "border", "border-emerald-500/20");
+ }
+ } else {
+ // Error State
+ const errorMsg = data.message || "There was an issue sending your message. Please try calling or messaging us on WhatsApp directly.";
+ if (feedbackBox) {
+ feedbackBox.textContent = errorMsg;
+ feedbackBox.classList.remove("hidden");
+ feedbackBox.classList.add("bg-sale/10", "text-sale", "border", "border-sale/30");
+ }
+ }
+ } catch (err) {
+ if (feedbackBox) {
+ feedbackBox.textContent = "Network error. Please call or WhatsApp us directly at +91 9225304054.";
+ feedbackBox.classList.remove("hidden");
+ feedbackBox.classList.add("bg-sale/10", "text-sale", "border", "border-sale/30");
+ }
+ } finally {
+ if (submitBtn) submitBtn.disabled = false;
+ if (btnText) btnText.textContent = "Send Message to Falcon Ranks →";
+ if (btnSpinner) btnSpinner.classList.add("hidden");
+ }
+ });
+ }
+
+ document.querySelectorAll<HTMLFormElement>("form[id^='contact-form']").forEach(setupContactForm);
+ document.addEventListener("astro:after-swap", () => {
+ document.querySelectorAll<HTMLFormElement>("form[id^='contact-form']").forEach(setupContactForm);
+ });
+</script>

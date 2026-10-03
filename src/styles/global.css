@@ -1,0 +1,351 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================
+   FALCON RANKS — DESIGN SYSTEM
+   Literal adoption of DESIGN.md (Nike commerce system).
+
+   Governing principle: "photography speaks, the chrome doesn't."
+   Chrome is therefore strictly achromatic. There is no accent
+   color. Hierarchy is carried by extreme type contrast, 8px
+   spatial rhythm, and hairline structure — never by hue.
+
+   `{colors.sale}` and `{colors.info}` exist as SEMANTIC tokens
+   only (price rows, promo bars, form success/error). They are
+   never applied to navigation, buttons, or UI chrome.
+   ============================================================ */
+
+@theme {
+  /* ---- Typeface roles ----
+     DESIGN.md specifies Futura (display) + Nike Futura (UI).
+     Futura is licensed and unavailable on Google Fonts, so the
+     free display substitute is Bebas Neue and Inter takes the
+     UI role. Both are geometric and closest in spirit. */
+  --font-display: 'Bebas Neue', 'Arial Narrow', 'Haettenschweiler', sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* ---- Color: ink & substrate (the entire chrome system) ---- */
+  --color-ink: #111111;
+  --color-on-primary: #ffffff;
+  --color-canvas: #FFFFFF;
+  --color-soft-cloud: #F5F5F5;
+  --color-charcoal: #39393B;
+  --color-ash: #4B4B4D;
+  --color-mute: #707072;
+  --color-stone: #9E9EA0;
+  --color-hairline: #CACACB;
+  --color-hairline-soft: #E5E5E5;
+
+  /* ---- Color: semantic, never chrome ---- */
+  --color-sale: #D30005;
+  --color-sale-deep: #780700;
+  --color-success: #007D48;
+  --color-success-bright: #1EAA52;
+  --color-info: #1151FF;
+  --color-info-deep: #0034E3;
+
+  /* ---- Color: editorial accents (product/promo only) ---- */
+  --color-accent-pink: #ED1AA0;
+  --color-accent-pink-soft: #FFB0DD;
+  --color-accent-purple-soft: #BEAFFD;
+  --color-accent-purple-pale: #D6D1FF;
+  --color-accent-teal: #0A7281;
+  --color-accent-pink-deep: #4C012D;
+
+  /* ---- Radii. DESIGN.md: cards are squared. Pills are for
+         buttons, chips, and avatars ONLY. ---- */
+  --radius-none: 0px;
+  --radius-sm: 18px;
+  --radius-md: 24px;
+  --radius-lg: 30px;
+  --radius-full: 9999px;
+}
+
+/* Themeable surface/text bindings. Dark mode inverts the
+   substrate relationship; the ink token stays constant. */
+:root {
+  --bg-canvas: var(--color-canvas);
+  --bg-surface: var(--color-soft-cloud);
+  --bg-surface-elevated: var(--color-canvas);
+  --text-main: var(--color-ink);
+  --text-muted: var(--color-ash);
+  --text-subtle: var(--color-mute);
+  --border-color: var(--color-hairline);
+  --border-light: var(--color-hairline-soft);
+  --brand-accent: var(--color-ink);
+  --brand-accent-contrast: var(--color-on-primary);
+}
+
+.dark {
+  --bg-canvas: var(--color-ink);
+  --bg-surface: var(--color-charcoal);
+  --bg-surface-elevated: var(--color-ash);
+  --text-main: var(--color-canvas);
+  --text-muted: var(--color-hairline);
+  --text-subtle: var(--color-stone);
+  --border-color: var(--color-charcoal);
+  --border-light: var(--color-ash);
+  --brand-accent: var(--color-canvas);
+  --brand-accent-contrast: var(--color-ink);
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   TYPOGRAPHY — DESIGN.md scale, condensed to roles the
+   codebase actually uses. Line heights are NOT tweaked
+   (documented anti-pattern).
+   ============================================================ */
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* display-campaign — 96px / 0.9 / 500 / uppercase.
+     Fluid: 2.75rem → 6rem, tracking tightened as it grows. */
+  .t-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    font-size: clamp(2.75rem, 10vw, 6rem);
+  }
+
+  /* heading-xl — 32px / 1.2 / 500 */
+  .t-heading-xl {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    line-height: 1.2;
+    font-size: clamp(1.75rem, 3.5vw, 2rem);
+  }
+
+  /* heading-lg — 24px / 1.2 / 500 */
+  .t-heading-lg {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    line-height: 1.2;
+    font-size: 1.5rem;
+  }
+
+  /* heading-md — 16px / 1.75 / 500 */
+  .t-heading-md {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    line-height: 1.75;
+    font-size: 1rem;
+  }
+
+  /* body-md / body-strong — 16px / 1.5 */
+  .t-body {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  /* caption-md — 14px / 1.5, muted */
+  .t-caption {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  /* utility-xs — 9px / 1.75 / 500 uppercase. Eyebrows only. */
+  .t-eyebrow {
+    font-size: 9px;
+    line-height: 1.75;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  /* link-md — underlined, offset 2px. Never color-only. */
+  .t-link {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Global no-chrome-chroma guarantee. Any lingering orange
+     class resolves to ink. */
+  .accent-ink {
+    color: var(--color-ink);
+  }
+  .dark .accent-ink {
+    color: var(--color-canvas);
+  }
+}
+
+/* ============================================================
+   SURFACE BINDINGS
+   ============================================================ */
+.bg-canvas {
+  background-color: var(--bg-canvas);
+}
+
+.bg-surface {
+  background-color: var(--bg-surface);
+}
+
+.bg-surface-elevated {
+  background-color: var(--bg-surface-elevated);
+}
+
+.text-main {
+  color: var(--text-main);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-subtle {
+  color: var(--text-subtle);
+}
+
+.border-theme {
+  border-color: var(--border-color);
+}
+
+.border-theme-light {
+  border-color: var(--border-light);
+}
+
+/* ============================================================
+   COMPONENTS
+   Pills are reserved for buttons, chips, and avatars.
+   Cards are squared and hairline-bordered with zero shadow.
+   ============================================================ */
+
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+  transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-pill:focus-visible {
+  outline: 2px solid var(--text-main);
+  outline-offset: 2px;
+}
+
+/* Primary CTA: solid ink, inverts under dark. This is the only
+   button treatment. There is no colored variant. */
+.btn-pill-primary {
+  background-color: var(--color-ink);
+  color: var(--color-on-primary);
+}
+
+.dark .btn-pill-primary {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+.btn-pill-primary:hover {
+  background-color: var(--color-charcoal);
+}
+
+.dark .btn-pill-primary:hover {
+  background-color: var(--color-hairline-soft);
+}
+
+/* Accent variant now resolves to ink — kept for call-site
+   compatibility so the sweep stays mechanical. */
+.btn-pill-accent {
+  background-color: var(--color-ink);
+  color: var(--color-on-primary);
+}
+
+.btn-pill-accent:hover {
+  background-color: var(--color-charcoal);
+}
+
+.btn-pill-secondary {
+  background-color: transparent;
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+}
+
+.btn-pill-secondary:hover {
+  background-color: var(--bg-surface);
+}
+
+/* DESIGN.md pressed state: scale(0.5) at opacity 0.5 */
+.btn-pill:active {
+  transform: scale(0.97);
+  opacity: 0.9;
+}
+
+/* Squared card: hairline structure, zero elevation. */
+.card-flat {
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Neutralization: DESIGN.md has no ambient or directional
+   elevation anywhere. This kills every  utility the
+   sweep would otherwise miss. */
+.shadow-flat {
+  box-shadow: none !important;
+}
+
+/* Eyebrow label */
+.eyebrow {
+  font-size: 9px;
+  line-height: 1.75;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+
+/* Accessibility skip link */
+.skip-to-content {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--color-ink);
+  color: var(--color-on-primary);
+  border-radius: var(--radius-full);
+  font-weight: 500;
+  transition: top 0.2s ease-in-out;
+}
+
+.skip-to-content:focus {
+  top: 1rem;
+}
